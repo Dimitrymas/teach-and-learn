@@ -1,0 +1,48 @@
+mutation createLRequest($lrequest: LRequestCreateInput!) {
+    createLrequest(
+        lrequest: $lrequest
+    ) {
+        result
+        message
+        error
+    }
+}
+
+mutation updateLrequest($lrequest: LRequestUpdateInput!){
+    updateLrequest(
+        lrequest: $lrequest
+    ) {
+        result
+        message
+        error
+    }
+}
+
+mutation deleteLrequest($lrequestId: String!){
+  deleteLrequest(lrequestId: $lrequestId) {
+    result
+    message
+    error
+    data
+  }
+}
+
+mutation respondLrequest($lrequestId: String!){
+  respondLrequest(lrequestId: $lrequestId) {
+    result
+    message
+    error
+    data
+  }
+}
+
+
+mutation renewLrequest($lrequestId: String!){
+  renewLrequest(lrequestId: $lrequestId) {
+    result
+    message
+    error
+    data
+  }
+}
+

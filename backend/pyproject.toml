@@ -1,0 +1,31 @@
+[tool.pytest.ini_options]
+asyncio_default_fixture_loop_scope = "function"
+
+
+[tool.poetry]
+name = "TeachAndLearn"
+version = "0.1.0"
+description = ""
+authors = ["Coffeine Overflow"]
+package-mode = false
+
+[tool.poetry.dependencies]
+python = "^3.11"
+uvicorn = "^0.32.0"
+strawberry-graphql = "^0.248.1"
+fastapi = "^0.115.4"
+beanie = "^1.27.0"
+pyjwt = "^2.9.0"
+bcrypt = "^4.2.0"
+phonenumbers = "^8.13.50"
+pydantic = { extras = ["email"], version = "^2.10.1" }
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.3.3"
+pytest-asyncio = "^0.24.0"
+mongomock-motor = "^0.0.34"
+python-dotenv = "^1.0.1"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"

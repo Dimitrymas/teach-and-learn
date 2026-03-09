@@ -1,0 +1,24 @@
+schema: ${VITE_API_URL}
+documents:
+  - "./src/**/*.graphql"
+generates:
+  ./schema.graphql:
+    plugins:
+      - 'schema-ast'
+  src/api/index.ts: # Генерация хуков и типов
+    plugins:
+      - "typescript"
+      - "typescript-operations"
+      - "typescript-react-apollo"
+    config:
+      skipTypename: false
+      withHooks: true
+      withHOC: false
+      withComponent: false
+      avoidOptionals: false
+      apolloReactHooksImportFrom: "@apollo/client"
+      withLazyQuery: true
+  './graphql.schema.json':
+    plugins:
+      - "introspection"
+

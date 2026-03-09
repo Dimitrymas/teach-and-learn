@@ -1,0 +1,27 @@
+fragment LRequestFullFragment on LRequestFullType {
+    id
+    description
+    location
+    online
+    learnTags {
+        ...TagFragment
+    }
+    creator {
+        ...UserFragment
+    }
+    responder {
+        ...UserFragment
+    }
+    responseTime
+}
+
+fragment LRequestFragment on LRequestType {
+    id
+    description
+    creatorId
+    responderId
+    online
+    location
+    learnTagIds
+    responseTime
+}

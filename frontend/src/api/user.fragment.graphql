@@ -1,0 +1,14 @@
+fragment UserFragment on UserType {
+    id
+    email
+    firstName
+    lastName
+    age
+    description
+    tags {
+        ...TagFragment
+    }
+    location
+    contactInfo
+    likes
+}

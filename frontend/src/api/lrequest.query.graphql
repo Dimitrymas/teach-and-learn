@@ -1,0 +1,60 @@
+query getFullLrequestById($lrequestId: String!){
+    getFullLrequestById(lrequestId: $lrequestId) {
+        result
+        message
+        error
+        data {
+            ...LRequestFullFragment
+        }
+    }
+}
+
+query getLrequestById($lrequestId: String!){
+    getLrequestById(lrequestId: $lrequestId) {
+        result
+        message
+        error
+        data {
+            ...LRequestFragment
+        }
+    }
+}
+
+query searchLrequests(
+    $tags: [String!]!,
+    $online: Boolean!,
+    $offset: Int!,
+    $limit: Int!
+){
+    searchLrequests(tags: $tags, online: $online, offset: $offset, limit: $limit) {
+        result
+        message
+        error
+        data {
+            ...LRequestFullFragment
+        }
+    }
+}
+
+query myLrequests{
+    myLrequests {
+        result
+        message
+        error
+        data {
+            ...LRequestFullFragment
+        }
+    }
+}
+
+query myLresponses{
+  myLresponses {
+    result
+    message
+    error
+    data {
+      ...LRequestFullFragment
+    }
+  }
+}
+

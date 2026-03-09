@@ -1,0 +1,10 @@
+query getAllTags{
+    getAllTags {
+        result
+        message
+        error
+        data {
+            ...TagFragment
+        }
+    }
+}

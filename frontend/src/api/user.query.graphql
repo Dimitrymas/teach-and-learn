@@ -1,0 +1,30 @@
+query loginUser($email: String!, $password: String!) {
+    loginUser(email: $email, password: $password) {
+        data
+        error
+        message
+        result
+    }
+}
+
+query getMe {
+    getMe {
+        data {
+            ...UserFragment
+        }
+        error
+        message
+        result
+    }
+}
+
+query getUserById($userId: String!) {
+    getUserById(userId: $userId) {
+        data {
+            ...UserFragment
+        }
+        error
+        message
+        result
+    }
+}

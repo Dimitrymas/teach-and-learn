@@ -1,0 +1,195 @@
+input LRequestCreateInput {
+  description: String!
+  learnTagIds: [String!]!
+  location: [Float!] = null
+  online: Boolean!
+}
+
+"""LRequest full info type"""
+type LRequestFullType {
+  creator: UserType!
+  description: String!
+  id: String!
+  learnTags: [TagType!]!
+  location: [Float!]
+  online: Boolean!
+  responder: UserType
+  responseTime: Int
+}
+
+"""Result type"""
+type LRequestFullTypeListResultType {
+  data: [LRequestFullType!]
+  error: String
+  message: String
+  result: Boolean!
+}
+
+"""Result type"""
+type LRequestFullTypeResultType {
+  data: LRequestFullType
+  error: String
+  message: String
+  result: Boolean!
+}
+
+"""LRequest type"""
+type LRequestType {
+  creatorId: String!
+  description: String!
+  id: String!
+  learnTagIds: [String!]!
+  location: [Float!]
+  online: Boolean!
+  responderId: String
+  responseTime: Int
+}
+
+"""Result type"""
+type LRequestTypeResultType {
+  data: LRequestType
+  error: String
+  message: String
+  result: Boolean!
+}
+
+input LRequestUpdateInput {
+  description: String!
+  id: String!
+  learnTagIds: [String!]!
+  location: [Float!] = null
+  online: Boolean!
+}
+
+type Mutation {
+  """Create lrequest mutation"""
+  createLrequest(lrequest: LRequestCreateInput!): NoneTypeResultType!
+
+  """Delete lrequest mutation"""
+  deleteLrequest(lrequestId: String!): NoneTypeResultType!
+
+  """Register user mutation"""
+  registerUser(user: UserRegisterInput!): StrResultType!
+
+  """Renew lrequest mutation"""
+  renewLrequest(lrequestId: String!): NoneTypeResultType!
+
+  """Respond lrequest mutation"""
+  respondLrequest(lrequestId: String!): NoneTypeResultType!
+
+  """Like user mutation"""
+  toggleUserLike(userId: String!): NoneTypeResultType!
+
+  """Update lrequest mutation"""
+  updateLrequest(lrequest: LRequestUpdateInput!): NoneTypeResultType!
+
+  """Update account info"""
+  updateUser(userNew: UserUpdateInput!): NoneTypeResultType!
+}
+
+"""Result type"""
+type NoneTypeResultType {
+  data: Void
+  error: String
+  message: String
+  result: Boolean!
+}
+
+type Query {
+  """Get all tags"""
+  getAllTags: TagTypeListResultType!
+
+  """Get lrequest full info by their id"""
+  getFullLrequestById(lrequestId: String!): LRequestFullTypeResultType!
+
+  """Get lrequest info by their id"""
+  getLrequestById(lrequestId: String!): LRequestTypeResultType!
+  getMe: UserTypeResultType!
+
+  """Get tag by query"""
+  getTagByQuery(query: String!): TagTypeListResultType!
+
+  """Get user by their id"""
+  getUserById(userId: String!): UserTypeResultType!
+
+  """Login user query"""
+  loginUser(email: String!, password: String!): StrResultType!
+
+  """Get my lrequests"""
+  myLrequests: LRequestFullTypeListResultType!
+
+  """Get my lresponses"""
+  myLresponses: LRequestFullTypeListResultType!
+
+  """Search lrequests"""
+  searchLrequests(limit: Int!, offset: Int!, online: Boolean!, tags: [String!]!): LRequestFullTypeListResultType!
+}
+
+"""Result type"""
+type StrResultType {
+  data: String
+  error: String
+  message: String
+  result: Boolean!
+}
+
+"""Tag type"""
+type TagType {
+  id: String!
+  name: String!
+}
+
+"""Result type"""
+type TagTypeListResultType {
+  data: [TagType!]
+  error: String
+  message: String
+  result: Boolean!
+}
+
+input UserRegisterInput {
+  age: Int!
+  contactInfo: String!
+  description: String!
+  email: String!
+  firstName: String!
+  lastName: String!
+  location: [Float!] = null
+  password: String!
+  tagIds: [String!]!
+}
+
+"""User type"""
+type UserType {
+  age: Int!
+  contactInfo: String!
+  description: String!
+  email: String
+  firstName: String!
+  id: String!
+  lastName: String!
+  likes: [String!]!
+  location: [Float!]
+  tags: [TagType!]!
+}
+
+"""Result type"""
+type UserTypeResultType {
+  data: UserType
+  error: String
+  message: String
+  result: Boolean!
+}
+
+input UserUpdateInput {
+  contactInfo: String!
+  description: String!
+  firstName: String!
+  id: String!
+  lastName: String!
+  location: [Float!] = null
+  tagIds: [String!]!
+}
+
+"""Represents NULL values"""
+scalar Void

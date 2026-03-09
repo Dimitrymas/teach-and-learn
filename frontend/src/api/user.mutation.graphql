@@ -1,0 +1,33 @@
+mutation registerUser($user: UserRegisterInput!) {
+    registerUser(
+        user: $user
+    ) {
+        result
+        message
+        error
+        data
+    }
+}
+
+mutation toggleUserLike($userId: String!) {
+    toggleUserLike(
+        userId: $userId
+    ) {
+        result
+        message
+        error
+        data
+    }
+}
+
+mutation updateUser($usernew: UserUpdateInput!){
+  updateUser(
+    userNew: $usernew
+  ) {
+    result
+    message
+    error
+    data
+  }
+}
+
